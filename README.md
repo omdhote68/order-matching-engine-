@@ -44,6 +44,10 @@ mvn exec:java -Dexec.mainClass=com.omdhote.matching.api.ApiMain
 ```
 The API and browser interface bind only to `127.0.0.1`. With no port argument it asks the operating system for a free port and prints its URL; open that URL to use the Matchline order-entry and market-depth UI. You can also pass a fixed port (for example `mvn exec:java -Dexec.mainClass=com.omdhote.matching.api.ApiMain -Dexec.args=8080`).
 
+## Web interface
+
+The Matchline UI is a single `index.html` file at `src/main/resources/static/index.html`, served by the Java HTTP server at its root URL.
+
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/health` | Health check |
@@ -96,11 +100,11 @@ Sample run in a small cloud sandbox (200,000 operations, 4 threads, 3 symbols, s
 
 ## Tests
 
-40 JUnit 4 tests cover: resting, exact and partial fills, maker-price execution, price and time priority, multi-level sweeps, market/IOC/FOK behaviour, cancels, validation, separate and case-insensitive symbols, depth snapshots, listener ordering, a failing listener, the CLI, price parsing, and a concurrent test (4 threads x 5,000 orders) checking invariants and quantity conservation.
+43 JUnit 4 tests cover: resting, exact and partial fills, maker-price execution, price and time priority, multi-level sweeps, market/IOC/FOK behaviour, cancels, validation, separate and case-insensitive symbols, depth snapshots, listener ordering, a failing listener, the CLI and HTTP API, price parsing, and a concurrent test (4 threads x 5,000 orders) checking invariants and quantity conservation.
 
 ## Limitations (deliberate scope)
 
 - No self-trade prevention, order amendment, stop orders or iceberg orders
 - In memory only - no persistence or recovery
-- In-process library plus CLI; no network gateway
+- No external exchange connectivity; the HTTP API binds to localhost only
 - Two-decimal prices only
